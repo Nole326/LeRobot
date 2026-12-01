@@ -1,8 +1,8 @@
 # SO-101 LiftCube
 
-课程原始环境使用红方块和原接触参数；团队的[单物体泛化环境](../../docs/LIFTCUBE_GENERALIZATION.md)使用修正碰撞面，可按编号生成不同外形、纹理和质量的物体。
+默认场景使用课程红方块。使用其他物体时，按[单物体泛化指南](../../docs/LIFTCUBE_GENERALIZATION.md)生成场景，并通过 `--object-scene` 载入。
 
-The course environment uses the red cube and its original contact geometry. The [team generalization environment](../../docs/LIFTCUBE_GENERALIZATION.md) adds mesh-aligned contacts and selectable shapes, appearances and masses.
+LiftCube uses the course red cube by default. To evaluate another object, follow the [generalization guide](../../docs/LIFTCUBE_GENERALIZATION.md) and pass the generated scene via `--object-scene`.
 
 模型与脚本入口：[双任务VLA导航](../../docs/VLA_INTERFACES.md) · [视觉控制脚本与特权state控制脚本](../../docs/SCRIPTED_POLICIES.md)。相同工具共用源码，环境与控制配置按任务区分。 / Shared interface and script guides link the actual code for both tasks.
 

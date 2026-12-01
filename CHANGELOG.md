@@ -2,13 +2,9 @@
 
 ## Unreleased
 
-课程原始环境使用红方块和原接触参数；团队的[单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)使用修正碰撞面，可按编号生成不同外形、纹理和质量的物体。
+[LiftCube 单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)支持按编号选择物体形状、外观和质量。正四棱柱使用与可见网格对齐的旋转盒碰撞体。
 
-The course environment uses the red cube and its original contact geometry. The [team generalization environment](docs/LIFTCUBE_GENERALIZATION.md) adds mesh-aligned contacts and selectable shapes, appearances and masses.
-
-团队泛化环境的正四棱柱采用与可见网格对齐的旋转盒碰撞体，减少落桌时的横向弹射。
-
-The team environment uses an oriented box collider for regular square prisms to reduce lateral rebound on the tabletop.
+The [LiftCube single-object environment](docs/LIFTCUBE_GENERALIZATION.md) supports selection by shape, appearance and mass. Regular square prisms use an oriented box collider aligned with the visible mesh.
 
 新增 LiftCube 前视 RGB 视觉控制脚本与特权state控制脚本的固定场景配置、标定及 8 秒和 16 秒评测结果。
 
