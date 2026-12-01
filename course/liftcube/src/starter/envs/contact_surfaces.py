@@ -82,6 +82,36 @@ def _sync_object_density(body, surface):
     mass_api.CreateDensityAttr(mass / volume)
 
 
+def _use_square_prism_box(prim):
+    """Use an analytic box for a catalogue prism whose base diagonal lies along X."""
+    from math import sqrt
+
+    from pxr import Gf, UsdGeom, UsdPhysics
+
+    mesh = UsdGeom.Mesh(prim)
+    points = mesh.GetPointsAttr().Get()
+    if not points or len(points) != 8 or mesh.GetOrderedXformOps():
+        return False
+    radius = max(p[0] for p in points)
+    half_height = max(p[2] for p in points)
+    if min(radius, half_height) <= 0:
+        return False
+    for x, y in ((radius, 0), (0, radius), (-radius, 0), (0, -radius)):
+        for z in (-half_height, half_height):
+            if min((Gf.Vec3d(p) - Gf.Vec3d(x, y, z)).GetLength() for p in points) > 1e-8:
+                return False
+
+    prim.SetTypeName("Cube")
+    prim.RemoveAPI(UsdPhysics.MeshCollisionAPI)
+    box = UsdGeom.Cube(prim)
+    box.CreateSizeAttr(1.0)
+    box.AddRotateZOp().Set(45.0)
+    side = sqrt(2) * radius
+    box.AddScaleOp().Set((side, side, 2 * half_height))
+    box.CreateExtentAttr([(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)])
+    return True
+
+
 def build_contact_surfaces(
     robot, scene, directory, *, solid_table=False, mesh_spheres=True
 ):
@@ -124,7 +154,9 @@ def build_contact_surfaces(
         if not variant.HasAPI(UsdPhysics.CollisionAPI):
             raise ValueError("The visible variant must also be its collision shape")
         if variant.IsA(UsdGeom.Mesh):
-            _collision(variant, "sdf")
+            shape = Usd.Stage.Open(str(scene)).GetRootLayer().customLayerData.get("liftcube_shape")
+            if shape != "prism4" or not _use_square_prism_box(variant):
+                _collision(variant, "sdf")
         elif variant.IsA(UsdGeom.Cylinder):
             _mesh_cylinder(world, variant)
         elif mesh_spheres and variant.IsA(UsdGeom.Sphere):

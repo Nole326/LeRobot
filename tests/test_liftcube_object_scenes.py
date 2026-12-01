@@ -83,6 +83,7 @@ class ObjectSceneTests(unittest.TestCase):
             UsdPhysics.CollisionAPI.Apply(UsdGeom.Xform.Define(arm, "/Robot/jaw/collisions").GetPrim())
             arm.GetRootLayer().Save()
             scene = Usd.Stage.CreateNew(str(world))
+            UsdGeom.SetStageMetersPerUnit(scene, 1.0)
             scene.SetDefaultPrim(UsdGeom.Xform.Define(scene, "/world").GetPrim())
             cube = UsdGeom.Xform.Define(scene, "/world/cube/cube").GetPrim()
             UsdPhysics.RigidBodyAPI.Apply(cube)
@@ -116,6 +117,30 @@ class ObjectSceneTests(unittest.TestCase):
             solid_stage = Usd.Stage.Open(solid_layer)
             solid_mesh = solid_stage.GetPrimAtPath(table.GetPath())
             self.assertEqual(UsdPhysics.MeshCollisionAPI(solid_mesh).GetApproximationAttr().Get(), "convexHull")
+
+            from itertools import product
+            from pxr import Gf
+
+            for width, height in product((20, 24, 28), (24, 30, 36)):
+                scene_dir = d / f"prism-{width}-{height}"
+                scene_dir.mkdir()
+                asset = scene_dir / "input.usda"
+                build_scene(world, asset, "prism4", "red", dimensions_mm=(width, width, height), pattern="diagonal", mass_g=12)
+                _, fixed_path = build_contact_surfaces(robot, asset, scene_dir)
+                fixed = Usd.Stage.Open(fixed_path)
+                obj = fixed.GetPrimAtPath("/world/cube/cube")
+                box = UsdGeom.Cube(obj.GetChild("GraspObject"))
+                skin = UsdGeom.Mesh(obj.GetChild("PatternSurface"))
+                self.assertTrue(box and box.GetPrim().HasAPI(UsdPhysics.CollisionAPI))
+                self.assertFalse(skin.GetPrim().HasAPI(UsdPhysics.CollisionAPI))
+                self.assertEqual(UsdShade.MaterialBindingAPI(box).ComputeBoundMaterial("physics")[0].GetPath(), material.GetPath())
+                size = box.GetSizeAttr().Get()
+                transform = box.GetLocalTransformation()
+                corners = [transform.Transform(Gf.Vec3d(*v) * (size / 2)) for v in product((-1, 1), repeat=3)]
+                for point in skin.GetPointsAttr().Get():
+                    self.assertLess(min((Gf.Vec3d(point) - c).GetLength() for c in corners), 1e-8)
+                self.assertAlmostEqual(UsdPhysics.MassAPI(obj).GetMassAttr().Get(), .012)
+            self.assertEqual(before, [p.read_bytes() for p in (robot, world)])
 
     def test_cylinder_mesh_keeps_axis_dimensions_and_material_path(self):
         import math

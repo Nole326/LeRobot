@@ -1,16 +1,12 @@
 # 两个任务的视觉控制脚本与特权state控制脚本 / Visual and privileged-state control scripts
 
-课程原始环境使用红方块和原接触参数；团队的[单物体泛化环境](LIFTCUBE_GENERALIZATION.md)使用修正碰撞面，可按编号生成不同外形、纹理和质量的物体。
-
-The course environment uses the red cube and its original contact geometry. The [team generalization environment](LIFTCUBE_GENERALIZATION.md) adds mesh-aligned contacts and selectable shapes, appearances and masses.
-
 视觉控制脚本从相机图像定位目标。特权state控制脚本直接读取仿真中的物体状态，用于抓取对照、诊断和演示采集。下表列出各任务的实现与运行入口。
 
 Visual controllers locate objects in camera images. Privileged-state controllers read object state from the simulator for grasping comparisons, diagnostics, and demonstration collection. The table links to each implementation and its run guide.
 
 | 任务与类型 / Task and type | 源码 / Source | 运行与状态 / Usage and status |
 | --- | --- | --- |
-| LiftCube 前视 RGB 视觉控制脚本 | [视觉定位与关节控制](../course/liftcube/src/starter/scripted_liftcube.py)、[几何抓取](../course/liftcube/src/starter/scripted_geometry.py) | [RGB 配置](../course/liftcube/configs/scripted/front_rgb.json)，使用重置后的相机外参 |
+| LiftCube 前视 RGB 视觉控制脚本 | [视觉定位与关节控制](../course/liftcube/src/starter/scripted_liftcube.py)、[几何抓取](../course/liftcube/src/starter/scripted_geometry.py) | [RGB 配置](../course/liftcube/configs/scripted/front_rgb.json)，使用重置后的相机外参。[泛化物体评测 / Catalogue evaluation](LIFTCUBE_GENERALIZATION.md) |
 | LiftCube 特权state控制脚本 | [方块定位与抓取](../course/liftcube/src/starter/privileged_liftcube.py) | [特权state控制脚本配置](../course/liftcube/configs/scripted/privileged_state.json)，使用方块位置与朝向 |
 | PickOrange 自研特权state控制脚本 | [控制与采集入口](../course/pickorange/expert/README.md) | 原生关节目标、独立回放检验与同步双相机采集；已完成控制执行、回放检验与采集流程的实际仿真联合验证 |
 | PickOrange 官方特权state控制脚本 | LeIsaac官方[PickOrange状态机](../third_party/leisaac/source/leisaac/leisaac/datagen/state_machine/pick_orange.py)及[采集入口](../third_party/leisaac/scripts/datagen/state_machine/generate.py) | [运行与物理限制](../course/pickorange/README.md#特权state控制脚本采集--privileged-state-control-script-collection)。已收录；生成器改变物理并直接写关节状态，数据须独立验收 |

@@ -1,9 +1,5 @@
 # 任务、资源与适配状态 / Tasks, resources and adaptation
 
-课程原始环境使用红方块和原接触参数；团队的[单物体泛化环境](LIFTCUBE_GENERALIZATION.md)使用修正碰撞面，可按编号生成不同外形、纹理和质量的物体。
-
-The course environment uses the red cube and its original contact geometry. The [team generalization environment](LIFTCUBE_GENERALIZATION.md) adds mesh-aligned contacts and selectable shapes, appearances and masses.
-
 当前阶段分别推进 **LiftCube** 和 **PickOrange**。正式指定物体的多物体环境与真机迁移留待后续，不作为这两个开发任务的前置条件。PickOrange本身包含三颗橙子，但不等于尚未发布的课程多物体任务。
 
 The current scope covers **LiftCube** and **PickOrange** as separate tasks. The later course multi-object environment and hardware transfer are deferred, not prerequisites. PickOrange contains three oranges; it is not the unreleased course multi-object task.
@@ -16,8 +12,8 @@ PickOrange 自研 [特权state控制脚本](../course/pickorange/expert/README.m
 
 | 内容 / Item | LiftCube | PickOrange |
 | --- | --- | --- |
-| 指南 / Guide | [任务README](../course/liftcube/README.md) | [任务与部署指南](PICK_ORANGE.md) |
-| 目标 / Objective | 抓取并抬升方块 / Grasp and lift a cube | 三颗橙子全部入盘并回位 / Put all three oranges on the plate and return to rest |
+| 指南 / Guide | [红方块运行指南 / Red cube](../course/liftcube/README.md) · [单物体泛化 / Generalization](LIFTCUBE_GENERALIZATION.md) | [任务与部署指南](PICK_ORANGE.md) |
+| 目标 / Objective | 抓取并抬升指定物体 / Grasp and lift the selected object | 三颗橙子全部入盘并回位 / Put all three oranges on the plate and return to rest |
 | 环境ID / Environment ID | `LeIsaac-SO101-LiftCube-v0` | `LeIsaac-SO101-PickOrange-v0` |
 | 运行栈 / Runtime | 课程配套Isaac Sim4.5.0 / IsaacLab2.1.1 / LeIsaac0.1.2镜像，Python3.10.15 | 独立Isaac Sim/IsaacLab运行环境；公开冻结LeIsaac0.4.0 / IsaacLab2.3.0源码，诊断入口要求Python3.11覆盖层；无同等配套镜像锁 / Separate runtime and Python3.11 overlays; pinned sources, not a turnkey image |
 | 代码 / Code | `course/liftcube/src/starter/` | `course/pickorange/`模型评测、`course/scripts/`诊断与`third_party/leisaac/`任务源码 / Separate evaluation, diagnostics and pinned task source |

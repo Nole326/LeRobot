@@ -1,8 +1,8 @@
 # LiftCube 控制脚本 / LiftCube scripted controllers
 
-课程原始环境使用红方块和原接触参数；团队的[单物体泛化环境](LIFTCUBE_GENERALIZATION.md)使用修正碰撞面，可按编号生成不同外形、纹理和质量的物体。
+本页给出课程红方块的标定、命令与成绩。按物体编号运行两种脚本的命令见[单物体泛化指南](LIFTCUBE_GENERALIZATION.md)。
 
-The course environment uses the red cube and its original contact geometry. The [team generalization environment](LIFTCUBE_GENERALIZATION.md) adds mesh-aligned contacts and selectable shapes, appearances and masses.
+This guide covers calibration, commands and results for the course red cube. To run either controller on a catalogue object, see the [generalization guide](LIFTCUBE_GENERALIZATION.md).
 
 评测入口是 `starter.scripts.evaluate_scripted`。前视 RGB 视觉控制脚本从图像定位方块；特权state控制脚本从仿真读取方块的位置和朝向。两者都依次完成开爪接近、下降、闭合与抬升，并由环境判定成功。
 

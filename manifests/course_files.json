@@ -21,8 +21,8 @@
   },
   {
     "path": "course/liftcube/README.md",
-    "bytes": 12824,
-    "sha256": "8ce8aa9be41fcad8b755e5aa838f96086aa6709ce4f99b0bfda27af8dd5ad816"
+    "bytes": 12762,
+    "sha256": "297ac01751ad484f0b4e3a63ca47ef38065f1a810df98d6724da54a0c69f4b28"
   },
   {
     "path": "course/liftcube/TRAINING.md",
@@ -171,8 +171,8 @@
   },
   {
     "path": "course/liftcube/src/starter/envs/contact_surfaces.py",
-    "bytes": 9206,
-    "sha256": "036a5a2d1721a87d125edde588ec1bd058bf21ab750e5594e6172b643c618def"
+    "bytes": 10445,
+    "sha256": "d20d0dfa709d13a42cfc195563408105f97e353bfffd67b2f15813b5393a8288"
   },
   {
     "path": "course/liftcube/src/starter/envs/container.py",
