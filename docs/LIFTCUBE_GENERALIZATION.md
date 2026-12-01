@@ -67,3 +67,11 @@ For the course benchmark use the original evaluation YAML and omit the object sc
 修复在独立 USD 层中完成，按封闭碰撞体体积和指定质量更新物体密度。红方块 seed 1001 的成对诊断中，保留同一视觉控制脚本，仅修正接触面后，指面最大测得穿入从 11.956 mm 降至 0.276 mm。承载时仍可能出现瞬时重叠，验收时分别记录夹爪与物体、物体与桌面的穿入深度。
 
 On the red cube, seed 1001, the maximum measured finger penetration fell from 11.956 mm to 0.276 mm with the contact fix. This is a single paired diagnostic. Discrete contacts can still show transient overlap under load. Compare assets by checking their visual and collision surfaces, then measure finger–object and object–table penetration during the grasp.
+
+### 正四棱柱落桌 / Square-prism contact
+
+目录中正四棱柱的水平尺寸是底面对角线。泛化环境用绕竖直轴转过 45° 的盒体计算接触，盒边长为对角线除以 √2，高度取可见物体的实测高度。碰撞盒的八个角点与原网格重合。通过同一场景入口加载已生成的物体即可应用修复，沿用原质量、纹理及摩擦材质。
+
+在一次同位姿、同初速度的无机械臂落桌对照中，水平峰值速度从 1.263 降至 0.427 m/s，最大水平位移从 91.0 降至 10.4 mm。对 13 个配置（24 × 24 × 36 mm）、两个摆放种子和两种原控制脚本逐场配对，16 秒抬升成功从 47/52 增至 50/52。逐场有 5 场由失败转为成功，2 场由成功转为失败。
+
+The catalogue specifies the square base by its diagonal. The contact overlay fits a box rotated 45° about the vertical axis, with side length equal to the diagonal divided by √2. Its eight corners coincide with the visible mesh. Existing catalogue scenes use the fix when loaded through the generalization evaluator. In a matched drop, peak horizontal speed fell from 1.263 to 0.427 m/s and maximum horizontal displacement from 91.0 to 10.4 mm. Across the 52 paired grasps described above, five failures became successes and two successes became failures.
