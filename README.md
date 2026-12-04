@@ -25,7 +25,7 @@
 
 ---
 
-当前阶段推进 LiftCube 和 PickOrange 两条任务路线，分别建立策略、数据与评测流程。课程正式多物体环境与真机迁移留待后续。
+本仓库包含 LiftCube、PickOrange 仿真任务和面向 SO-101 真机的 Pick & Place 期末任务。
 
 ## 当前范围
 
@@ -34,10 +34,14 @@
 - **LiftCube 仿真任务**：抓取桌面方块并抬起。仓库提供演示读取、行为克隆（BC）和参考 PPO 实现，环境配置与运行命令见 [LiftCube 运行指南](course/liftcube/README.md)。默认物体为课程红方块，也可在[单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)中按编号选择形状、外观和质量。
 - **PickOrange 仿真任务**：将三颗橙子放入盘中，再让机械臂归位。仿真环境采用 [LightwheelAI 的 LeIsaac](https://github.com/LightwheelAI/leisaac) 0.4.0。仓库提供 [ACT 行为克隆（qpos 与 EE）](course/pickorange/act/README.md)、[ACT 残差 SAC](course/pickorange/sac/README.md) 和 [GR00T 残差 SAC](course/pickorange/groot_sac/README.md) 的训练与评测代码，运行命令见 [PickOrange 运行指南](course/pickorange/README.md)。
 
+### 真机任务
+
+- **Pick & Place 真机任务**：从四块积木中抓起黄色目标，将它放入红框。[Pick & Place 运行指南](course/pick_place/README.md)提供课程环境、双相机视觉控制脚本、特权 state 控制脚本和同场仿真评测结果。
+
 ### VLA 接口与控制脚本
 
 - **VLA 推理接口**：LiftCube 使用前视相机，PickOrange 使用前视和腕部相机。各模型的输入要求和推理入口见 [VLA 接口指南](docs/VLA_INTERFACES.md)。
-- **控制脚本**：[控制脚本指南](docs/SCRIPTED_POLICIES.md)汇总了两项任务的脚本。LiftCube 的前视 RGB 视觉控制脚本与特权state控制脚本共用关节控制接口，其[运行指南](docs/SCRIPTED_LIFTCUBE.md)包含相机标定方法和固定场景评测结果。PickOrange 以[视觉控制脚本](course/pickorange/visual/README.md)作为视觉规则基线，用[特权state控制脚本](course/pickorange/expert/README.md)采集专家演示并进行动作轨迹独立回放检验。
+- **控制脚本**：[控制脚本指南](docs/SCRIPTED_POLICIES.md)汇总了三项任务的脚本。LiftCube 的前视 RGB 视觉控制脚本与特权state控制脚本共用关节控制接口，其[运行指南](docs/SCRIPTED_LIFTCUBE.md)包含相机标定方法和固定场景评测结果。PickOrange 以[视觉控制脚本](course/pickorange/visual/README.md)作为视觉规则基线，用[特权state控制脚本](course/pickorange/expert/README.md)采集专家演示并进行动作轨迹独立回放检验。
 
 模型权重和演示数据见[资源清单](docs/RESOURCES.md)，各任务的运行命令见[训练与评测指南](docs/TRAIN_AND_EVALUATE.md)，环境版本和模型适配情况见[任务对照表](docs/TASKS.md)。
 
@@ -76,6 +80,7 @@ LiftCube集成代码位于 `course/liftcube/src/starter/`；PickOrange运行入�
 │   ├── configs/              # 当前任务配置
 │   └── patches/              # 相对课程原包的可逆修改
 ├── course/scripts/           # PickOrange环境、重放、ACT桥接等诊断
+├── course/pick_place/        # 期末抓放控制脚本与仿真评测
 ├── course/pickorange/        # ACT、残差 SAC、VLA 服务、仿真评测与演示采集
 ├── configs/                  # 公共实验计划模板
 ├── scripts/                  # 仓库、来源与计划检查
@@ -93,7 +98,7 @@ LiftCube集成代码位于 `course/liftcube/src/starter/`；PickOrange运行入�
 1. 分别冻结LiftCube与PickOrange的环境、输入、动作和成功判据，补齐各自运行入口。
 2. 保留LiftCube 控制脚本、演示准入及ACT/小规模VLA路线；当前重点推进PickOrange的VLA基线、可归因RL对照与其他模型能力验收。
 3. 根据已验收的数据和模型推进微调、RL及必要消融，记录完整回合和失败原因。
-4. 正式多物体环境发布后，再恢复跨物体迁移、泛化和真机对齐。
+4. 按课程流程完成 Pick & Place 的标定、仿真训练、留出布局验证和真机评测。
 
 BC与预训练VLA作为初始化或对照，RL为独立训练阶段。评测记录成功率、完成时间、误抓/漏抓和放置误差，具体成功判据及时间上限随任务环境确定。
 

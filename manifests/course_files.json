@@ -420,6 +420,56 @@
     "sha256": "b0b928d0ac900a7c99035d2485d7a1fc5267ab85984089eb1ab869f9661f1d25"
   },
   {
+    "path": "course/pick_place/README.md",
+    "bytes": 5420,
+    "sha256": "a8321296169eebbfab03c22a9769d90e21d99139312fc9847cbf5f1c82673ab6"
+  },
+  {
+    "path": "course/pick_place/chain.json",
+    "bytes": 2678,
+    "sha256": "8ee50c43095e0e286175865ea4e24e254f761255d18be40f77e21a780c76f740"
+  },
+  {
+    "path": "course/pick_place/controllers.py",
+    "bytes": 13031,
+    "sha256": "d0dffd2fb36a7ff04dc1af2366a3adcc960151897568cca6559bb32e94fb7bbf"
+  },
+  {
+    "path": "course/pick_place/evaluate.py",
+    "bytes": 4371,
+    "sha256": "ed56f2e0987a8a24405a637faf84e707eb86e0ecb6012764759bf1b74e872875"
+  },
+  {
+    "path": "course/pick_place/face_edges.py",
+    "bytes": 1874,
+    "sha256": "b7ad0d46e5f3a78770876f54fe68faf6c3b3999e09aff7897930414ed5211051"
+  },
+  {
+    "path": "course/pick_place/front_cv.py",
+    "bytes": 8720,
+    "sha256": "9c7e3ef27f4b1765d644a2855a18071ffb9637c0dfa33bc14544a9869aefeb08"
+  },
+  {
+    "path": "course/pick_place/red_square.py",
+    "bytes": 3420,
+    "sha256": "58e6ffc7d48571b3c83dfb8ea8d23005044adbcf704ff49c113a7d79573ec520"
+  },
+  {
+    "path": "course/pick_place/visual_landmarks.py",
+    "bytes": 2432,
+    "sha256": "cfc24c9490eba8c40334e0b672f8a7093b575a19b4894e25b66f619f8945fc4c"
+  },
+  {
+    "path": "course/pick_place/wrist_cv.py",
+    "bytes": 1450,
+    "sha256": "79f5a9cd98b6d9414856957a3891b8fa19e4766501a1ccefb2a3296c8eb65d9c"
+  },
+  {
+    "path": "course/pick_place/wrist_geometry.py",
+    "bytes": 3769,
+    "sha256": "32103255297d9b0da960e40469b8397027524c95999c70e3538e7f7e0051fdb4"
+  },
+  {
     "path": "course/pickorange/AGENTS.md",
     "bytes": 5690,
     "sha256": "2c0a5a2d8f3ad538f78be7fe0d916dd011b061a66a53793bcd2eea44feb0dfb1"

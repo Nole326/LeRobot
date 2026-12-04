@@ -1,5 +1,7 @@
 # 按任务训练与评测 / Train and evaluate by task
 
+期末 [Pick & Place](../course/pick_place/README.md) 使用课程 Starter 的遥操采集、视角重渲染、BC、RL 与留出布局评测入口。控制脚本在训练布局上提供仿真对照。
+
 PickOrange 在线训练与固定场景评测 / Online training and fixed-seed evaluation · [ACT residual SAC](../course/pickorange/sac/README.md) · [GR00T residual SAC](../course/pickorange/groot_sac/README.md)
 
 Residual-1 至 4 的奖励、回放切换、放置归位控制及逐权重评测命令见[历史 qpos 残差训练指南](../course/pickorange/sac/history/README.md)。

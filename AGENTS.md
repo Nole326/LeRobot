@@ -13,7 +13,7 @@
 
 仓库根目录用于运行项目检查。安装任务依赖时，按 [LiftCube](course/liftcube/README.md) 或 [PickOrange](docs/PICK_ORANGE.md) 指南选择环境。
 
-首次接手时先读[开发起步](docs/GETTING_STARTED.md)和[任务对照](docs/TASKS.md)。当前分别推进LiftCube和PickOrange，正式多物体任务后续再接。仅修改代码或文档可直接使用根目录检查环境，无需先下载镜像、数据或权重；运行任务时按对应指南和子级指令准备环境。新功能从最新 `main` 建短期分支；用户已经指定工作分支时沿用该分支，不自动切换。
+首次接手时先读[开发起步](docs/GETTING_STARTED.md)和[任务对照](docs/TASKS.md)。期末 [Pick & Place](course/pick_place/README.md) 使用独立的课程 Starter 与环境。仅修改代码或文档可直接使用根目录检查环境，无需先下载镜像、数据或权重；运行任务时按对应指南和子级指令准备环境。新功能从最新 `main` 建短期分支；用户已经指定工作分支时沿用该分支，不自动切换。
 
 修改前确认任务、实际入口、输入输出契约和验收条件。修改单位换算时检查调用方；接入 VLA 时核对权重版本、动作语义和推理后端。
 

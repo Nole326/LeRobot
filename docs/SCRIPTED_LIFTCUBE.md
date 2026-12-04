@@ -63,7 +63,7 @@ This is a LiftCube development reference for subsequent calibration and controll
 
 This is a geometry/rule comparator, not a substitute for the required RL method or learned hardware policy. It uses the released LiftCube joint interface; the full task's restricted end-effector/course-IK adapter remains a separate integration. Freeze code, calibration, seeds and horizon before independent testing, retain all failures, and report the denominator. Lift success is not full pick-and-place or hardware acceptance.
 
-可单独使用[受限末端开发执行层](PLANAR_EE_DEVELOPMENT.md)，但当前抓取脚本仍输出关节目标，入口拒绝将它误接为三维末端策略；正式课程接口及完整抓放迁移仍待相应发布。An independent planar EE development layer is available; this joint-output grasp runner does not use it or inherit its action contract.
+可单独使用[受限末端开发执行层](PLANAR_EE_DEVELOPMENT.md)，但当前抓取脚本仍输出关节目标，入口拒绝将它误接为三维末端策略；期末抓放使用独立的[课程 Starter 与控制脚本](../course/pick_place/README.md)。An independent planar EE development layer is available; this joint-output grasp runner does not use it or inherit its action contract.
 
 **开发结果：开爪期间定位的实际标定辅助变体在冻结100场景中成功45/100，成功中位耗时9.38仿真秒。** 较早的几何模式原版为13/30（43.3%），固定标定front64方案为1/10，分别保留，不混算。单红方块结果尚不足以证明跨物体能力；当前没有完整碰撞规划，不用于真机直接执行。
 
