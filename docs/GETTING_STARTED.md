@@ -1,5 +1,7 @@
 # 从准备到训练 / From preparation to training
 
+首次运行期末任务时，按 [Pick & Place 运行指南](../course/pick_place/README.md)加载课程镜像，先在一个训练布局验证完整抓放。
+
 先完成一条最小闭环，再扩大模型和训练量：读取观测 → 输出动作 → 安全执行 → 记录结果。能导入代码、能计算一次 loss、能完成任务，是三个不同的验收层级。
 
 Build one minimal loop before increasing model size or training budget: read observations → produce actions → execute safely → record outcomes. Importing code, computing a loss and completing a task are different acceptance levels.

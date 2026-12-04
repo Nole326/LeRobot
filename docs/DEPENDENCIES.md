@@ -1,5 +1,7 @@
 # Dependency inventory
 
+期末 Pick & Place 使用 Isaac Sim 4.5.0、Isaac Lab 2.1.1 与课程版 LeIsaac 0.1.2。镜像获取和容器内启动命令见[环境与数据](../course/pick_place/README.md#环境与数据)。
+
 Choose the task using the [runtime/interface comparison](TASKS.md). LiftCube and PickOrange are current development tracks, not interchangeable installations.
 
 ## PickOrange ACT

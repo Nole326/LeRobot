@@ -25,7 +25,7 @@
 
 ---
 
-The current stage covers LiftCube and PickOrange as separate policy, data and evaluation tracks. The later course multi-object environment and hardware transfer are deferred.
+This repository covers the LiftCube and PickOrange simulation tasks and the final SO-101 Pick & Place hardware task.
 
 ## Current scope
 
@@ -34,10 +34,14 @@ The current stage covers LiftCube and PickOrange as separate policy, data and ev
 - **LiftCube simulation task**: Grasp a cube on the table and lift it. The repository includes a demonstration loader, behavior cloning (BC), and a reference PPO implementation. See the [LiftCube run guide](course/liftcube/README.md) for environment setup and commands. The course red cube is the default. The [single-object generalization environment](docs/LIFTCUBE_GENERALIZATION.md) lets you select shape, appearance and mass by catalogue ID.
 - **PickOrange simulation task**: Place three oranges on the plate and return the arm to rest. The environment uses [LightwheelAI’s LeIsaac](https://github.com/LightwheelAI/leisaac) 0.4.0. The repository includes training and evaluation code for [ACT behavior cloning (qpos and EE)](course/pickorange/act/README.md), [ACT residual SAC](course/pickorange/sac/README.md), and [GR00T residual SAC](course/pickorange/groot_sac/README.md). See the [PickOrange run guide](course/pickorange/README.md) for commands.
 
+### Hardware task
+
+- **Pick & Place hardware task**: Pick the yellow brick from four objects and place it in the red frame. The [task guide](course/pick_place/README.md) covers the course environment, dual-camera visual controller, privileged-state simulation reference and paired results.
+
 ### VLA interfaces and control scripts
 
 - **VLA inference interfaces**: LiftCube uses the front camera. PickOrange uses the front and wrist cameras. The [VLA interface guide](docs/VLA_INTERFACES.md) lists model inputs and inference entry points.
-- **Control scripts**: The [control script guide](docs/SCRIPTED_POLICIES.md) lists the scripts for both tasks. LiftCube’s front-camera RGB and privileged-state controllers share a joint-control interface, and their [run guide](docs/SCRIPTED_LIFTCUBE.md) documents camera calibration and fixed-scene evaluation results. PickOrange uses its [visual controller](course/pickorange/visual/README.md) as a rule-based visual baseline and its [privileged-state controller](course/pickorange/expert/README.md) to collect expert demonstrations and verify recorded actions through independent replay.
+- **Control scripts**: The [control script guide](docs/SCRIPTED_POLICIES.md) lists the controllers for all three tasks. LiftCube’s front-camera RGB and privileged-state controllers share a joint-control interface, and their [run guide](docs/SCRIPTED_LIFTCUBE.md) documents camera calibration and fixed-scene evaluation results. PickOrange uses its [visual controller](course/pickorange/visual/README.md) as a rule-based visual baseline and its [privileged-state controller](course/pickorange/expert/README.md) to collect expert demonstrations and verify recorded actions through independent replay.
 
 See the [resource list](docs/RESOURCES.md) for weights and demonstrations, the [training and evaluation guide](docs/TRAIN_AND_EVALUATE.md) for commands, and the [task comparison](docs/TASKS.md) for environment versions and model support.
 
@@ -76,6 +80,7 @@ LiftCube integration lives in `course/liftcube/src/starter/`. PickOrange executi
 │   ├── configs/              # Current task configurations
 │   └── patches/              # Reversible changes to the course starter
 ├── course/scripts/           # PickOrange environment, replay and ACT-bridge diagnostics
+├── course/pick_place/        # Final task controllers and simulation evaluation
 ├── course/pickorange/        # ACT, residual SAC, VLA services, evaluation and demo collection
 ├── configs/                  # Public experiment-plan templates
 ├── scripts/                  # Repository, provenance and plan checks
@@ -93,7 +98,7 @@ See [architecture](docs/ARCHITECTURE.md) for layer ownership and model integrati
 1. Freeze each task's runtime, observations, actions and success criteria, then complete its entry points.
 2. Retain LiftCube control script, data and ACT/compact-VLA tracks, while focusing current work on PickOrange VLA baselines, attributable RL comparisons and model-capability validation.
 3. Use accepted data and models for fine-tuning, RL and relevant ablations, recording complete episodes and failures.
-4. Resume cross-object transfer, generalization and hardware alignment after the formal multi-object environment is released.
+4. Calibrate the Pick & Place setup, train in simulation and evaluate on held-out layouts and hardware.
 
 BC and pretrained VLAs provide initialization or comparisons; RL is a separate training stage. Report success rate, completion time, wrong/missed grasps and placement error. Task environments define the success criteria and horizons.
 

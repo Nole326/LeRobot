@@ -1,4 +1,4 @@
-# 两个任务的视觉控制脚本与特权state控制脚本 / Visual and privileged-state control scripts
+# 视觉控制脚本与特权state控制脚本 / Visual and privileged-state control scripts
 
 视觉控制脚本从相机图像定位目标。特权state控制脚本直接读取仿真中的物体状态，用于抓取对照、诊断和演示采集。下表列出各任务的实现与运行入口。
 
@@ -11,6 +11,7 @@ Visual controllers locate objects in camera images. Privileged-state controllers
 | PickOrange 自研特权state控制脚本 | [控制与采集入口](../course/pickorange/expert/README.md) | 原生关节目标、独立回放检验与同步双相机采集；已完成控制执行、回放检验与采集流程的实际仿真联合验证 |
 | PickOrange 官方特权state控制脚本 | LeIsaac官方[PickOrange状态机](../third_party/leisaac/source/leisaac/leisaac/datagen/state_machine/pick_orange.py)及[采集入口](../third_party/leisaac/scripts/datagen/state_machine/generate.py) | [运行与物理限制](../course/pickorange/README.md#特权state控制脚本采集--privileged-state-control-script-collection)。已收录；生成器改变物理并直接写关节状态，数据须独立验收 |
 | PickOrange 视觉控制脚本 | [RGB 检测、几何 IK 与状态机](../course/pickorange/visual/README.md) | 作为视觉规则基线，提供模型辅助版和双相机版。双相机版结合 RGB、实测关节角和相机标定估计支撑平面与物体尺寸。已公布的仿真成绩采用 55 秒时限，25 秒协议待验证。 |
+| Pick & Place 视觉与特权 state 控制脚本 | [抓取与放置](../course/pick_place/controllers.py) | [双相机观测、课程环境与评测命令](../course/pick_place/README.md) |
 | 上游抬升状态机参考 | Isaac Lab [lift_cube_sm.py](../third_party/isaaclab/scripts/environments/state_machine/lift_cube_sm.py) | 基于Franka与特权位姿，不可直接用于SO101；用于研究状态机分阶段设计 |
 
 ## LiftCube

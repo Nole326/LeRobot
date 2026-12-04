@@ -1,10 +1,8 @@
 # 任务、资源与适配状态 / Tasks, resources and adaptation
 
-当前阶段分别推进 **LiftCube** 和 **PickOrange**。正式指定物体的多物体环境与真机迁移留待后续，不作为这两个开发任务的前置条件。PickOrange本身包含三颗橙子，但不等于尚未发布的课程多物体任务。
+LiftCube 和 PickOrange 用于仿真开发。[Pick & Place 期末任务](../course/pick_place/README.md)使用独立的课程环境，目标是将黄色积木放入红框，并在 SO-101 真机上评测学习策略。
 
-The current scope covers **LiftCube** and **PickOrange** as separate tasks. The later course multi-object environment and hardware transfer are deferred, not prerequisites. PickOrange contains three oranges; it is not the unreleased course multi-object task.
-
-任务范围调整不自动取消报告中的方法对照、RL或消融要求；这些仍按课程当前要求确认。 / This scope change does not by itself waive method comparisons, RL or ablation requirements.
+LiftCube and PickOrange are simulation tasks. The final Pick & Place task uses the course environment for training and the SO-101 for hardware evaluation.
 
 ## 环境与接口 / Environments and interfaces
 
