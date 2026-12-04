@@ -90,7 +90,7 @@ Code, external checkpoints and accepted task policies are distinct. Validate vie
 3. PickOrange以已测N1.5任务基座为开发起点，推进可归因的RL对照、SmolVLA统一协议基线和π₀.₅诊断；OFT先补受训包或选择BC。DiT12暂搁置。控制脚本采集与BC准入独立审核。 / Build on N1.5, standardize SmolVLA evaluation, diagnose PI05 and resolve OFT training assets; DiT12 is deferred.
 4. 两任务独立配置、数据划分、统计、checkpoint和结果目录；比较时保留任务、视角、控制与预算信息。 / Keep data, normalization, checkpoints and evaluation records separate.
 
-多物体迁移方案保存在[后续路线](LIFTCUBE_TRANSFER.md)。它不触发额外训练，也不要求先完成未知正式环境的适配。
+LiftCube 到多物体抓放的迁移设计见[迁移路线](LIFTCUBE_TRANSFER.md)。期末黄色积木的任务定义、控制接口和验证范围见 [Pick & Place 运行指南](../course/pick_place/README.md)。
 
 See the [deferred transfer plan](LIFTCUBE_TRANSFER.md) for later work; it does not launch additional training.
 

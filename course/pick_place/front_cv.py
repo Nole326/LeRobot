@@ -2,17 +2,18 @@
 
 import cv2
 import numpy as np
-from scipy.spatial.transform import Rotation
+from wrist_geometry import optical_rotation
 
 
 class FrontCV:
-    def __init__(self, camera):
+    def __init__(self, camera, wrist):
+        self.wrist = wrist
         self.frame_audit = {}
         self.camera = camera
         self.eye = np.array(camera["position_m"])
-        self.rotation = Rotation.from_quat(
-            np.roll(camera["quaternion_wxyz"], -1)
-        ).as_matrix()
+        self.rotation = optical_rotation(
+            camera["quaternion_wxyz"], camera["convention"]
+        ) @ np.diag([1, -1, -1])
 
     def intersect(self, pixels, z, size):
         c = self.camera

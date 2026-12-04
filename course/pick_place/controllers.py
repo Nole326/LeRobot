@@ -94,8 +94,7 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
     for _ in range(4):
         step(home)
     for attempt in range(4):
-        image = front() if sensor is None else sensor(front())
-        target, zone = oracle(env) if privileged else cv.locate(image)
+        target, zone = oracle(env) if privileged else cv.locate(sensor(front()))
         log.append(
             dict(
                 step=steps,
@@ -237,7 +236,7 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
                     ):
                         _, pad = arm.fk(motor_to_radians(obs.proprio[:6])[:5])
                         if pad[2] - initial_pad[2] > 0.026:
-                            view = front() if sensor is None else sensor(front())
+                            view = sensor(front())
                             table_hits = (
                                 table_hits + 1
                                 if cv.table_target_visible(view, pad, initial_pad)
@@ -270,10 +269,11 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
                 xy = target[:2] if stage == "approach" else zone
                 # Slot centers are constants; keep each episode's correction local.
                 delta = correction(
-                    sensor(view) if sensor else view,
+                    sensor(view),
                     arm.fk(motor_to_radians(obs.proprio[:6])[:5]),
                     xy,
                     stage,
+                    cv.wrist,
                 )
                 entry["wrist_delta_mm"] = (
                     None if delta is None else (1000 * delta).tolist()
@@ -301,7 +301,7 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
                 for destination in (radians_to_motor(np.r_[raised, 0]), home.copy()):
                     start = obs.proprio[:6].copy()
                     for j in range(25):
-                        t = min(1, (j + 1) / (23))
+                        t = min(1, (j + 1) / 23)
                         u = start + (destination - start) * (t * t * (3 - 2 * t))
                         u[5] = opened
                         step(u)

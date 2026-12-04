@@ -421,8 +421,8 @@
   },
   {
     "path": "course/pick_place/README.md",
-    "bytes": 4672,
-    "sha256": "3c0eea8d784c6c622309f63b08cd3072ae5613ca9072d56d8b302407f0aa93a9"
+    "bytes": 4889,
+    "sha256": "c8f9db4ad74c4c7aa6b7d4fd5431fbd4554b13cc0328ed8f4620b962afd0f09d"
   },
   {
     "path": "course/pick_place/chain.json",
@@ -431,13 +431,13 @@
   },
   {
     "path": "course/pick_place/controllers.py",
-    "bytes": 12918,
-    "sha256": "e5b194adf50f7f7366d85f4735e51e6ccdd5f8116c5649917f1ac2bd0243987c"
+    "bytes": 12842,
+    "sha256": "c9e9e60b3214f476f8337fc9e01e61d2ac1426b00c89eaef526d4d933a91f794"
   },
   {
     "path": "course/pick_place/evaluate.py",
-    "bytes": 3976,
-    "sha256": "a53d5d1c108085a9b5e671aa1a2e2ecf34447b086d98e906684ecbd824cb6b9a"
+    "bytes": 4371,
+    "sha256": "ed56f2e0987a8a24405a637faf84e707eb86e0ecb6012764759bf1b74e872875"
   },
   {
     "path": "course/pick_place/face_edges.py",
@@ -446,8 +446,8 @@
   },
   {
     "path": "course/pick_place/front_cv.py",
-    "bytes": 8669,
-    "sha256": "3944ba804c9c13db2618997199417a506298a13a5fafa4fef63be5221d2447eb"
+    "bytes": 8720,
+    "sha256": "9c7e3ef27f4b1765d644a2855a18071ffb9637c0dfa33bc14544a9869aefeb08"
   },
   {
     "path": "course/pick_place/red_square.py",
@@ -466,8 +466,8 @@
   },
   {
     "path": "course/pick_place/wrist_geometry.py",
-    "bytes": 2711,
-    "sha256": "47c136c0a6a6e6f5b72130c4414aa99db4a628f8f068593d4256d21e099d1291"
+    "bytes": 3769,
+    "sha256": "32103255297d9b0da960e40469b8397027524c95999c70e3538e7f7e0051fdb4"
   },
   {
     "path": "course/pickorange/AGENTS.md",

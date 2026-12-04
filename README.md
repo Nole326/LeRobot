@@ -36,7 +36,7 @@
 
 ### 真机任务
 
-- **Pick & Place 真机任务：** 从四块积木中抓起黄色目标，将它放入红框。[Pick & Place 运行指南](course/pick_place/README.md)提供课程环境、双相机视觉控制脚本、特权 state 控制脚本和同场仿真评测结果。
+- **Pick & Place 真机任务**：从四块积木中抓起黄色目标，将它放入红框。[Pick & Place 运行指南](course/pick_place/README.md)提供课程环境、双相机视觉控制脚本、特权 state 控制脚本和同场仿真评测结果。
 
 ### VLA 接口与控制脚本
 

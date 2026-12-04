@@ -60,6 +60,8 @@ def main():
     from starter.envs.pick_place_cube import shutdown_sim_app
     from controllers import Arm, run
     from front_cv import FrontCV
+    from starter.envs.calibration import load_calibration
+    from wrist_geometry import optical_parameters
 
     cfg = resolve_config("configs/pick_place_cube.yaml")
     cfg["env"].update(
@@ -72,16 +74,19 @@ def main():
         randomize_camera_mount=True,
         randomize_camera=True,
     )
+    calibration = load_calibration(args.camera)
+    cfg["env"]["calibration_file"] = str(calibration.path)
     cfg["seed"] = args.seed_base
     random.seed(args.startup_seed)
     np.random.seed(args.startup_seed)
     torch.manual_seed(args.startup_seed)
     configure_mount_event()
-    cv = (
-        FrontCV(json.loads(args.camera.read_text())["front"])
-        if args.controller == "vision"
-        else None
-    )
+    cv = None
+    if args.controller == "vision":
+        front = vars(calibration.front).copy()
+        # The course renderer uses a single, averaged focal length before resizing.
+        front["fx"] = front["fy"] = (front["fx"] + front["fy"]) / 2
+        cv = FrontCV(front, optical_parameters(calibration.wrist))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as output:
         env = make_env(cfg)
