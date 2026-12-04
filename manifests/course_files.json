@@ -421,8 +421,8 @@
   },
   {
     "path": "course/pick_place/README.md",
-    "bytes": 4889,
-    "sha256": "c8f9db4ad74c4c7aa6b7d4fd5431fbd4554b13cc0328ed8f4620b962afd0f09d"
+    "bytes": 5420,
+    "sha256": "a8321296169eebbfab03c22a9769d90e21d99139312fc9847cbf5f1c82673ab6"
   },
   {
     "path": "course/pick_place/chain.json",
@@ -431,8 +431,8 @@
   },
   {
     "path": "course/pick_place/controllers.py",
-    "bytes": 12842,
-    "sha256": "c9e9e60b3214f476f8337fc9e01e61d2ac1426b00c89eaef526d4d933a91f794"
+    "bytes": 13031,
+    "sha256": "d0dffd2fb36a7ff04dc1af2366a3adcc960151897568cca6559bb32e94fb7bbf"
   },
   {
     "path": "course/pick_place/evaluate.py",

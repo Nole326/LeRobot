@@ -13,9 +13,11 @@
 | 入口参数 | 输入 | 控制方式 |
 | --- | --- | --- |
 | `vision` | 前视与腕部 RGB、六维实测关节位置、固定相机标定 | 前视拟合积木并用四条边和已知尺寸定位红框。腕部图像、实际开度和关节到位情况辅助判断持物与下放，空抓时重新定位。 |
-| `state` | 仿真积木位姿、目标区中心、六维实测关节位置 | 用作仿真对照。末段对齐后预收夹爪，稳定闭合后起抬，释放后边开爪边撤离。 |
+| `state` | 仿真积木位姿、目标区中心、六维实测关节位置 | 仅用于训练布局的仿真诊断。末段对齐后预收夹爪，稳定闭合后起抬，释放后边开爪边撤离。 |
 
-两种脚本共用关节运动学和 30 Hz 六维绝对电机目标，顺序为五个臂关节和夹爪。双路 RGB 各 640 × 640，按前视在左、腕部在右拼接。视觉脚本使用固定安装的腕部手眼参数和已标定的红框位置。真机使用前需测量相机内参、手眼外参、桌面高度及框位。此入口运行课程仿真，实机通过课程部署接口执行学习策略。
+两种脚本共用关节运动学和 30 Hz 六维绝对电机目标，前五维为臂关节的归一化位置（−100 至 100），第六维为夹爪开度（0 至 100）。双路 RGB 各 640 × 640，按前视在左、腕部在右拼接。视觉脚本使用固定安装的腕部手眼参数和已标定的红框位置。真机使用前需测量相机内参、手眼外参、桌面高度及框位。此入口运行课程仿真，实机通过课程部署接口执行学习策略。
+
+课程提交使用 BC 和 BC+RL 学习策略。按课程 Starter 的规定，学习策略推理只读取公开观测，训练时可在奖励塑形中使用特权状态。下文两套脚本的对照成绩单列为开发实验。
 
 ## 运行与复现
 
@@ -33,14 +35,14 @@ done
 
 可用 `--camera FILE` 为渲染器和视觉控制脚本指定同一份课程格式的相机标定。腕部标定留空时沿用课程固定安装；更换安装后需复核指垫在腕部画面中的观察区域。
 
-每次运行使用新的输出文件。每行记录一个回合的布局、种子、动作延迟、分阶段日志、成功标志与实际步数。课程仿真物理频率为 120 Hz，每场最多 900 个控制步。课程成功判定要求积木全部角点落入框内、一个面平放、夹爪张开且抬离积木，连续满足 10 个控制步。
+每次运行使用新的输出文件。每行记录一个回合的布局、种子、动作延迟、分阶段日志和实际步数。按 `first_attempt_success` 统计第一次抓取后完成整任务的场数，按 `success` 统计整任务成功场数。`attempts` 记录完成定位后开始执行抓取流程的次数。课程仿真物理频率为 120 Hz，每场最多 900 个控制步。课程成功判定要求积木全部角点落入框内、一个面平放、夹爪张开且抬离积木，连续满足 10 个控制步。
 
 | 同场仿真评测 | 首次抓取后完成 | 整任务成功 | 成功步数中位数 |
 | --- | ---: | ---: | ---: |
 | 双相机视觉控制脚本 | 95/100 | 100/100 | 229 |
 | 特权 state 控制脚本 | 100/100 | 100/100 | 223 |
 
-上述成绩来自训练布局的扰动测试。每种脚本分别启动四次，按下表传入 `--layouts`、`--seed-base` 和 `--startup-seed`。各回合叠加相机安装与位姿、光照、颜色、RGB 增广和 0–2 步动作延迟。首次成功指第一次夹取后完成整任务。
+上述成绩来自训练布局的扰动测试。每种脚本分别启动四次，按下表传入 `--layouts`、`--seed-base` 和 `--startup-seed`。各回合叠加相机安装与位姿、光照、颜色、RGB 增广和 0–2 步动作延迟。
 
 | 布局 | 回合种子基数 | 安装种子 |
 | --- | ---: | ---: |
@@ -51,4 +53,4 @@ done
 
 ## English
 
-The SO-101 picks the yellow brick from four objects and places it flat inside a 10 cm square. Run the commands above in the course image. The visual controller uses two RGB cameras, measured joints and fixed calibration. The privileged controller reads the simulated brick pose and goal center for comparison. Both send six absolute motor targets at 30 Hz. The table reports simulation results on 50 training layouts under two episode seeds per layout. The course evaluates learned policies separately on ten held-out layouts and six physical layouts. See the [course guide](https://github.com/Muksaki/lerobot-rl-sjtu26#readme) for calibration, training and hardware deployment.
+The SO-101 picks the yellow brick from four objects and places it flat inside a 10 cm square. Run the commands above in the course image. The visual controller uses two RGB cameras, measured joints and fixed calibration. The privileged controller reads the simulated brick pose and goal center for diagnostics on training layouts. Submitted BC and BC+RL policies use public observations at inference. Both send six absolute motor targets at 30 Hz. The table reports simulation results on 50 training layouts under two episode seeds per layout. The course evaluates learned policies separately on ten held-out layouts and six physical layouts. See the [course guide](https://github.com/Muksaki/lerobot-rl-sjtu26#readme) for calibration, training and hardware deployment.

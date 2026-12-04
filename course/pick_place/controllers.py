@@ -67,7 +67,6 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
     info = {}
     steps = 0
     log = []
-    stage = "observe"
     speed_sq = 0.0
     accel_sq = 0.0
     last_velocity = np.zeros(5)
@@ -93,7 +92,12 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
     home = obs.proprio[:6].copy()
     for _ in range(4):
         step(home)
+        if done:
+            break
+    attempts = 0
     for attempt in range(4):
+        if done:
+            break
         target, zone = oracle(env) if privileged else cv.locate(sensor(front()))
         log.append(
             dict(
@@ -106,6 +110,7 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
             log[-1]["frame"] = cv.frame_audit
         if target is None or zone is None:
             break
+        attempts += 1
         zone = zone.copy()
         q = motor_to_radians(obs.proprio[:6])[:5]
         options = []
@@ -318,6 +323,8 @@ def run(env, mode, layout, cv, arm, seed, delay_steps, sensor):
         mode=mode,
         success=bool(info.get("success")),
         steps=steps,
+        attempts=attempts,
+        first_attempt_success=attempts == 1 and bool(info.get("success")),
         log=log,
         arm_speed_rms=(speed_sq / (5 * max(1, steps - 1))) ** 0.5,
         arm_acceleration_rms=(accel_sq / (5 * max(1, steps - 1))) ** 0.5,
