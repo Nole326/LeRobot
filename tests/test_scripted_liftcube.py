@@ -17,6 +17,35 @@ if AVAILABLE:
 
 @unittest.skipUnless(AVAILABLE, "Requires course NumPy/Torch (no simulator)")
 class ScriptedLiftCubeTests(unittest.TestCase):
+    def test_adaptive_lift_only_changes_the_jaw_command_and_resets(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from starter.scripts.evaluate_scripted import RecordedEnv
+
+        obs = SimpleNamespace(image=np.zeros((4, 4, 3)), proprio=np.full(6, 25.0))
+        action = np.full(6, 20.0, dtype=np.float32)
+        for adaptive in (False, True):
+            env = Mock()
+            env.reset.return_value = (obs, {})
+            env.step.return_value = (obs, 0.0, False, False, {})
+            runner = RecordedEnv(env, io.StringIO(), adaptive_grip=adaptive)
+            runner.policy = SimpleNamespace(phase="close", telemetry={})
+            runner.reset()
+            runner.step(action)
+            np.testing.assert_array_equal(env.step.call_args.args[0], action)
+            runner.policy.phase = "lift"
+            runner.step(action)
+            sent = env.step.call_args.args[0]
+            np.testing.assert_array_equal(sent[:5], action[:5])
+            if adaptive:
+                self.assertLess(sent[5], obs.proprio[5])
+                self.assertNotEqual(sent[5], action[5])
+                runner.reset()
+                self.assertIsNone(runner.grip.closing_error)
+            else:
+                np.testing.assert_array_equal(sent, action)
+            self.assertEqual(action[5], 20.0)
+
     @unittest.skipUnless(importlib.util.find_spec("scipy"), "Packaged joint-chain profiles require SciPy")
     def test_packaged_profiles_select_the_expected_localization(self):
         from contextlib import redirect_stderr, redirect_stdout

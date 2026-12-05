@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+LiftCube 泛化视觉控制脚本结合暗色物体轮廓和夹爪反馈判断闭爪与起抬。两种控制脚本均支持大方块专项自适应夹持。
+
+The LiftCube generalization RGB controller uses low-contrast contours and measured jaw closure to guide grasping. Both controllers support optional adaptive grip during lift for large cubes.
+
 [LiftCube 单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)支持按编号选择物体形状、外观和质量。正四棱柱使用与可见网格对齐的旋转盒碰撞体。
 
 The [LiftCube single-object environment](docs/LIFTCUBE_GENERALIZATION.md) supports selection by shape, appearance and mass. Regular square prisms use an oriented box collider aligned with the visible mesh.

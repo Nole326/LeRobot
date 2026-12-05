@@ -1,10 +1,10 @@
 # LiftCube 控制脚本 / LiftCube scripted controllers
 
-本页给出课程红方块的标定、命令与成绩。按物体编号运行两种脚本的命令见[单物体泛化指南](LIFTCUBE_GENERALIZATION.md)。
+课程默认红方块使用[视觉控制脚本](../course/liftcube/src/starter/scripted_geometry.py)或[特权 state 控制脚本](../course/liftcube/src/starter/privileged_liftcube.py)。两者共用[评测入口](../course/liftcube/src/starter/scripts/evaluate_scripted.py)，分别加载[视觉配置](../course/liftcube/configs/scripted/front_rgb.json)和[特权 state 配置](../course/liftcube/configs/scripted/privileged_state.json)。按物体编号运行时，通过 `--object-scene` 指定场景，见[单物体泛化指南](LIFTCUBE_GENERALIZATION.md)。
 
 This guide covers calibration, commands and results for the course red cube. To run either controller on a catalogue object, see the [generalization guide](LIFTCUBE_GENERALIZATION.md).
 
-评测入口是 `starter.scripts.evaluate_scripted`。前视 RGB 视觉控制脚本从图像定位方块；特权state控制脚本从仿真读取方块的位置和朝向。两者都依次完成开爪接近、下降、闭合与抬升，并由环境判定成功。
+前视 RGB 视觉控制脚本从图像定位方块；特权state控制脚本从仿真读取方块的位置和朝向。两者都依次完成开爪接近、下降、闭合与抬升，并由环境判定成功。
 
 The evaluator runs two SO-101 controllers. One locates the cube in a calibrated front image; the other reads its position and yaw from the simulator. Both command the same six joints and use native LiftCube scoring.
 
@@ -319,3 +319,5 @@ RGB 视觉控制脚本可启用 `low_fingertip_grasp`。脚本从已标定的零
 Multi-object work should replace target detection and grasp geometry, then add transfer/release stages while retaining the shared execution and native scoring. Do not widen color thresholds or change task physics to make a benchmark pass. No multi-object capability is claimed here.
 
 设计参考：[Isaac Lab v2.1.1状态机](https://github.com/isaac-sim/IsaacLab/blob/v2.1.1/scripts/environments/state_machine/lift_cube_sm.py)、[LeRobot v0.4.2运动学](https://github.com/huggingface/lerobot/blob/v0.4.2/src/lerobot/model/kinematics.py)及[SO101单活动指与分阶段姿态说明](https://github.com/lukehollis/lerobot-lewam/blob/main/docs/so101-sim-pick-lift.md)。本策略独立实现：借鉴接近/闭合/抬升流程与夹爪几何思路，不复制社区控制代码或使用其物体真值输入；官方运动学作为可选依赖调用，沿用其许可。
+
+泛化环境的[控制脚本成绩与大方块专项夹持](LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩)列出了首次抓取、8 秒和 16 秒成功率。

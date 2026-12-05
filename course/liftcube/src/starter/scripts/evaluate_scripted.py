@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 
 from starter.scripted_liftcube import ScriptedLiftCube, SteadyBiasScriptedLiftCube, load_calibration, _rotation
-from starter.interfaces.action import validate_action
+from starter.adaptive_grip import AdaptiveLiftGrip
+from starter.interfaces.action import USD_HIGH_DEG, USD_LOW_DEG, motor_to_radians, radians_to_motor, validate_action
 
 
 def check_kinematics(policy):
@@ -41,9 +42,10 @@ def check_kinematics(policy):
 
 class RecordedEnv:
     """Record public observations and execution diagnostics, never feed info to policy."""
-    def __init__(self, env, stream, runtime_camera_calibration=False, nominal_camera=None):
+    def __init__(self, env, stream, runtime_camera_calibration=False, nominal_camera=None, adaptive_grip=False):
         self.env, self.stream = env, stream
         self.name, self.action_spec = env.name, env.action_spec
+        self.grip = AdaptiveLiftGrip() if adaptive_grip else None
         self.frames = []
         self.policy = None
         self.runtime_camera_calibration = runtime_camera_calibration
@@ -57,6 +59,9 @@ class RecordedEnv:
             raw.sim.render()
             camera.update(0., force_recompute=True)
         obs, info = self.env.reset(**kwargs)
+        if self.grip is not None:
+            self.grip.reset()
+            self.jaw_angle = float(motor_to_radians(obs.proprio[:6])[-1])
         self.frames = [obs.image.copy()]
         row = {"reset": kwargs, "q": obs.proprio[:6].tolist()}
         if self.runtime_camera_calibration:
@@ -69,7 +74,17 @@ class RecordedEnv:
         return obs, info
 
     def step(self, action):
+        if self.grip is not None:
+            command = motor_to_radians(action)
+            target = self.grip.target(self.policy.phase, self.jaw_angle, float(command[-1]),
+                                      np.deg2rad(USD_LOW_DEG[-1]), np.deg2rad(USD_HIGH_DEG[-1]))
+            if self.policy.phase == "lift":
+                command[-1] = target
+                action = np.asarray(action).copy()
+                action[-1] = radians_to_motor(command)[-1]
         obs, reward, terminated, truncated, info = self.env.step(action)
+        if self.grip is not None:
+            self.jaw_angle = float(motor_to_radians(obs.proprio[:6])[-1])
         self.frames.append(obs.image.copy())
         row = {"tick": len(self.frames)-1, "policy": self.policy.telemetry,
                "sent_motor": np.asarray(action).tolist(), "measured_after": obs.proprio[:6].tolist(),
@@ -90,6 +105,8 @@ def main(argv=None):
         help="Opt-in matching simulator camera/base API, not a hardware capability claim")
     parser.add_argument("--privileged-state", "--privileged-teacher", dest="privileged_teacher",
         action="store_true", help="Localize from the simulator's cube position and yaw")
+    parser.add_argument("--adaptive-lift-grip", action="store_true",
+                        help="Use measured jaw closure during lift for large-cube trials")
     parser.add_argument("--object-scene", type=Path,
         help="Select the team generalization environment and its generated USD scene")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -120,8 +137,8 @@ def main(argv=None):
         from starter.scripted_geometry import GeometricLiftCube
         policy_class = GeometricLiftCube
     if args.object_scene and not args.privileged_teacher:
-        from starter.pad_guided import PadGuided
-        policy_class = PadGuided
+        from starter.feedback_grasp import FeedbackGrasp
+        policy_class = FeedbackGrasp
     if args.privileged_teacher:
         from starter.privileged_liftcube import PrivilegedLiftCube
         policy_class = PrivilegedLiftCube
@@ -161,8 +178,9 @@ def main(argv=None):
     manifest = RunManifest.build(seed=int(cfg.get("seed", 0)), env_name=e["id"], env_backend="lift_cube",
         config_path=str(args.config), extra={"git": try_git_hash(),
         "policy": ("privileged-liftcube-teacher-v1" if args.privileged_teacher else
-                   "front-contour-pad-guided-v2" if args.object_scene else "front-rgb-rule-v1"),
+                   "front-contour-feedback" if args.object_scene else "front-rgb-rule-v1"),
         "privileged_teacher": args.privileged_teacher, "automatic_bc_admission": False,
+        "adaptive_lift_grip": args.adaptive_lift_grip,
         "environment_profile": "team_generalization" if args.object_scene else "course_red_cube",
         "scene_file": args.object_scene.name if args.object_scene else None,
         "scene_sha256": hashlib.sha256(args.object_scene.read_bytes()).hexdigest() if args.object_scene else None,
@@ -212,7 +230,7 @@ def main(argv=None):
                 policy = policy_class(c, kin)
             with (args.output / f"episode-{episode:04d}.jsonl").open("x", encoding="utf-8") as stream:
                 recorded = RecordedEnv(env, stream, runtime_camera_calibration=args.runtime_camera_calibration,
-                                       nominal_camera=nominal_camera)
+                                       nominal_camera=nominal_camera, adaptive_grip=args.adaptive_lift_grip)
                 recorded.policy = policy
                 try:
                     seed = manifest.seed + episode

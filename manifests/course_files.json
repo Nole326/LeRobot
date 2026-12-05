@@ -21,8 +21,8 @@
   },
   {
     "path": "course/liftcube/README.md",
-    "bytes": 12762,
-    "sha256": "297ac01751ad484f0b4e3a63ca47ef38065f1a810df98d6724da54a0c69f4b28"
+    "bytes": 13055,
+    "sha256": "8b459b4d9d43224c3082565e0b4cecd85848205cee2ded03f21865d9c22fe1f4"
   },
   {
     "path": "course/liftcube/TRAINING.md",
@@ -98,6 +98,11 @@
     "path": "course/liftcube/src/starter/__init__.py",
     "bytes": 118,
     "sha256": "c65e105fc79699f4f080083f1e1a7dbf6b583804a38d6b9b5809384f3ace0ed5"
+  },
+  {
+    "path": "course/liftcube/src/starter/adaptive_grip.py",
+    "bytes": 1475,
+    "sha256": "649fffd5a5f5a4cb00aab11ca0f44e828760a3e75786ef7ce8729aa3d9ead036"
   },
   {
     "path": "course/liftcube/src/starter/algorithms/__init__.py",
@@ -223,6 +228,11 @@
     "path": "course/liftcube/src/starter/evaluation/random_policy.py",
     "bytes": 1714,
     "sha256": "4414b834c9268ff6a25c807e288f3ede97a9ec23464ba794a0705b4f19a13078"
+  },
+  {
+    "path": "course/liftcube/src/starter/feedback_grasp.py",
+    "bytes": 10245,
+    "sha256": "dd880f5e44a247ff8431ed60ca0c04e2f6ab3fce7498f9901c113c05f9edb06b"
   },
   {
     "path": "course/liftcube/src/starter/interfaces/__init__.py",
@@ -356,8 +366,8 @@
   },
   {
     "path": "course/liftcube/src/starter/scripts/evaluate_scripted.py",
-    "bytes": 14173,
-    "sha256": "70cfc6a53c1bf26d5b97bc94a3e6d7dc10b816c864f99fb1d1567bc4a3778f4d"
+    "bytes": 15343,
+    "sha256": "ba90e7986848f404a6125bba0a95b6e7cb8169b46c657697391a215d3d33eb6d"
   },
   {
     "path": "course/liftcube/src/starter/scripts/export_joint_chain.py",
