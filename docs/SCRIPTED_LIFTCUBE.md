@@ -1,10 +1,10 @@
 # LiftCube 控制脚本 / LiftCube scripted controllers
 
-本页给出课程红方块的标定、命令与成绩。按物体编号运行两种脚本的命令见[单物体泛化指南](LIFTCUBE_GENERALIZATION.md)。
+课程默认红方块使用[视觉控制脚本](../course/liftcube/src/starter/scripted_geometry.py)或[特权 state 控制脚本](../course/liftcube/src/starter/privileged_liftcube.py)。两者共用[评测入口](../course/liftcube/src/starter/scripts/evaluate_scripted.py)，分别加载[视觉配置](../course/liftcube/configs/scripted/front_rgb.json)和[特权 state 配置](../course/liftcube/configs/scripted/privileged_state.json)。按物体编号运行时，通过 `--object-scene` 指定场景，见[单物体泛化指南](LIFTCUBE_GENERALIZATION.md)。
 
 This guide covers calibration, commands and results for the course red cube. To run either controller on a catalogue object, see the [generalization guide](LIFTCUBE_GENERALIZATION.md).
 
-评测入口是 `starter.scripts.evaluate_scripted`。前视 RGB 视觉控制脚本从图像定位方块；特权state控制脚本从仿真读取方块的位置和朝向。两者都依次完成开爪接近、下降、闭合与抬升，并由环境判定成功。
+前视 RGB 视觉控制脚本从图像定位方块；特权state控制脚本从仿真读取方块的位置和朝向。两者都依次完成开爪接近、下降、闭合与抬升，并由环境判定成功。
 
 The evaluator runs two SO-101 controllers. One locates the cube in a calibrated front image; the other reads its position and yaw from the simulator. Both command the same six joints and use native LiftCube scoring.
 

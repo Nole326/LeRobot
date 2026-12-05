@@ -31,7 +31,7 @@ This repository covers the LiftCube and PickOrange simulation tasks and the fina
 
 ### Simulation tasks
 
-- **LiftCube simulation task**: Grasp a cube on the table and lift it. The repository includes a demonstration loader, behavior cloning (BC), and a reference PPO implementation. See the [LiftCube run guide](course/liftcube/README.md) for environment setup and commands. The course red cube is the default. The [single-object generalization environment](docs/LIFTCUBE_GENERALIZATION.md) lets you select shape, appearance and mass by catalogue ID. See the [grasp results and large-cube grip option](docs/LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩).
+- **LiftCube simulation task**: Grasp a cube on the table and lift it. The repository includes a demonstration loader, behavior cloning (BC), and a reference PPO implementation. See the [LiftCube run guide](course/liftcube/README.md) for environment setup and commands. The course red cube is the default. The [single-object generalization environment](docs/LIFTCUBE_GENERALIZATION.md) lets you select shape, appearance and mass by catalogue ID. See the [two controllers and their results across generalization scenarios](docs/LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩).
 - **PickOrange simulation task**: Place three oranges on the plate and return the arm to rest. The environment uses [LightwheelAI’s LeIsaac](https://github.com/LightwheelAI/leisaac) 0.4.0. The repository includes training and evaluation code for [ACT behavior cloning (qpos and EE)](course/pickorange/act/README.md), [ACT residual SAC](course/pickorange/sac/README.md), and [GR00T residual SAC](course/pickorange/groot_sac/README.md). See the [PickOrange run guide](course/pickorange/README.md) for commands.
 
 ### Hardware task
@@ -41,7 +41,7 @@ This repository covers the LiftCube and PickOrange simulation tasks and the fina
 ### VLA interfaces and control scripts
 
 - **VLA inference interfaces**: LiftCube uses the front camera. PickOrange uses the front and wrist cameras. The [VLA interface guide](docs/VLA_INTERFACES.md) lists model inputs and inference entry points.
-- **Control scripts**: The [control script guide](docs/SCRIPTED_POLICIES.md) lists the controllers for all three tasks. LiftCube’s front-camera RGB and privileged-state controllers share a joint-control interface, and their [run guide](docs/SCRIPTED_LIFTCUBE.md) documents camera calibration and fixed-scene evaluation results. PickOrange uses its [visual controller](course/pickorange/visual/README.md) as a rule-based visual baseline and its [privileged-state controller](course/pickorange/expert/README.md) to collect expert demonstrations and verify recorded actions through independent replay.
+- **Control scripts**: The [control script guide](docs/SCRIPTED_POLICIES.md) lists entry points by task. LiftCube’s visual and privileged-state controllers share a joint interface for the [course red cube](docs/SCRIPTED_LIFTCUBE.md) and [generalization objects](docs/LIFTCUBE_GENERALIZATION.md). PickOrange uses a [visual baseline](course/pickorange/visual/README.md) and a [privileged-state controller](course/pickorange/expert/README.md) for collecting and replaying demonstrations. The [Pick & Place scripts](course/pick_place/README.md) compare dual-camera visual and privileged-state control during grasp and placement.
 
 See the [resource list](docs/RESOURCES.md) for weights and demonstrations, the [training and evaluation guide](docs/TRAIN_AND_EVALUATE.md) for commands, and the [task comparison](docs/TASKS.md) for environment versions and model support.
 

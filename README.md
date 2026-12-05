@@ -31,7 +31,7 @@
 
 ### 仿真任务
 
-- **LiftCube 仿真任务**：抓取桌面方块并抬起。仓库提供演示读取、行为克隆（BC）和参考 PPO 实现，环境配置与运行命令见 [LiftCube 运行指南](course/liftcube/README.md)。默认物体为课程红方块，也可在[单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)中按编号选择形状、外观和质量，并查看[两种控制脚本的抓取成绩](docs/LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩)。
+- **LiftCube 仿真任务**：抓取桌面方块并抬起。仓库提供演示读取、行为克隆（BC）和参考 PPO 实现，环境配置与运行命令见 [LiftCube 运行指南](course/liftcube/README.md)。默认物体为课程红方块，也可在[单物体泛化环境](docs/LIFTCUBE_GENERALIZATION.md)中按编号选择形状、外观和质量，并查看[两类控制脚本及其在泛化场景中的测试成绩](docs/LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩)。
 - **PickOrange 仿真任务**：将三颗橙子放入盘中，再让机械臂归位。仿真环境采用 [LightwheelAI 的 LeIsaac](https://github.com/LightwheelAI/leisaac) 0.4.0。仓库提供 [ACT 行为克隆（qpos 与 EE）](course/pickorange/act/README.md)、[ACT 残差 SAC](course/pickorange/sac/README.md) 和 [GR00T 残差 SAC](course/pickorange/groot_sac/README.md) 的训练与评测代码，运行命令见 [PickOrange 运行指南](course/pickorange/README.md)。
 
 ### 真机任务
@@ -41,7 +41,7 @@
 ### VLA 接口与控制脚本
 
 - **VLA 推理接口**：LiftCube 使用前视相机，PickOrange 使用前视和腕部相机。各模型的输入要求和推理入口见 [VLA 接口指南](docs/VLA_INTERFACES.md)。
-- **控制脚本**：[控制脚本指南](docs/SCRIPTED_POLICIES.md)汇总了三项任务的脚本。LiftCube 的前视 RGB 视觉控制脚本与特权state控制脚本共用关节控制接口，其[运行指南](docs/SCRIPTED_LIFTCUBE.md)包含相机标定方法和固定场景评测结果。PickOrange 以[视觉控制脚本](course/pickorange/visual/README.md)作为视觉规则基线，用[特权state控制脚本](course/pickorange/expert/README.md)采集专家演示并进行动作轨迹独立回放检验。
+- **控制脚本**：[控制脚本指南](docs/SCRIPTED_POLICIES.md)按任务列出运行入口。LiftCube 的视觉与特权 state 控制脚本共用关节控制接口，分别见[课程红方块脚本与标定](docs/SCRIPTED_LIFTCUBE.md)和[泛化物体抓取](docs/LIFTCUBE_GENERALIZATION.md)。PickOrange 使用[视觉控制脚本](course/pickorange/visual/README.md)建立视觉规则基线，使用[特权 state 控制脚本](course/pickorange/expert/README.md)采集演示并回放验证。[Pick & Place 脚本](course/pick_place/README.md)用于对照双相机视觉控制与特权 state 控制在抓取和放置中的表现。
 
 模型权重和演示数据见[资源清单](docs/RESOURCES.md)，各任务的运行命令见[训练与评测指南](docs/TRAIN_AND_EVALUATE.md)，环境版本和模型适配情况见[任务对照表](docs/TASKS.md)。
 
