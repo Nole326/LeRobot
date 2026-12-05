@@ -31,7 +31,7 @@ This repository covers the LiftCube and PickOrange simulation tasks and the fina
 
 ### Simulation tasks
 
-- **LiftCube simulation task**: Grasp a cube on the table and lift it. The repository includes a demonstration loader, behavior cloning (BC), and a reference PPO implementation. See the [LiftCube run guide](course/liftcube/README.md) for environment setup and commands. The course red cube is the default. The [single-object generalization environment](docs/LIFTCUBE_GENERALIZATION.md) lets you select shape, appearance and mass by catalogue ID.
+- **LiftCube simulation task**: Grasp a cube on the table and lift it. The repository includes a demonstration loader, behavior cloning (BC), and a reference PPO implementation. See the [LiftCube run guide](course/liftcube/README.md) for environment setup and commands. The course red cube is the default. The [single-object generalization environment](docs/LIFTCUBE_GENERALIZATION.md) lets you select shape, appearance and mass by catalogue ID. See the [grasp results and large-cube grip option](docs/LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩).
 - **PickOrange simulation task**: Place three oranges on the plate and return the arm to rest. The environment uses [LightwheelAI’s LeIsaac](https://github.com/LightwheelAI/leisaac) 0.4.0. The repository includes training and evaluation code for [ACT behavior cloning (qpos and EE)](course/pickorange/act/README.md), [ACT residual SAC](course/pickorange/sac/README.md), and [GR00T residual SAC](course/pickorange/groot_sac/README.md). See the [PickOrange run guide](course/pickorange/README.md) for commands.
 
 ### Hardware task

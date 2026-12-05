@@ -1,8 +1,8 @@
 # SO-101 LiftCube
 
-默认场景使用课程红方块。使用其他物体时，按[单物体泛化指南](../../docs/LIFTCUBE_GENERALIZATION.md)生成场景，并通过 `--object-scene` 载入。
+默认场景使用课程红方块。使用其他物体时，按[单物体泛化指南](../../docs/LIFTCUBE_GENERALIZATION.md)生成场景，并通过 `--object-scene` 载入。两种脚本共用评测入口，大方块可选用[抬升时的自适应夹持](../../docs/LIFTCUBE_GENERALIZATION.md#大方块的自适应夹持)。
 
-LiftCube uses the course red cube by default. To evaluate another object, follow the [generalization guide](../../docs/LIFTCUBE_GENERALIZATION.md) and pass the generated scene via `--object-scene`.
+LiftCube uses the course red cube by default. To evaluate another object, follow the [generalization guide](../../docs/LIFTCUBE_GENERALIZATION.md) and pass the generated scene via `--object-scene`. Both controllers support the optional [adaptive lift grip for large cubes](../../docs/LIFTCUBE_GENERALIZATION.md#大方块的自适应夹持).
 
 模型与脚本入口：[双任务VLA导航](../../docs/VLA_INTERFACES.md) · [视觉控制脚本与特权state控制脚本](../../docs/SCRIPTED_POLICIES.md)。相同工具共用源码，环境与控制配置按任务区分。 / Shared interface and script guides link the actual code for both tasks.
 

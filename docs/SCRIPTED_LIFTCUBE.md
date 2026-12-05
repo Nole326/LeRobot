@@ -319,3 +319,5 @@ RGB 视觉控制脚本可启用 `low_fingertip_grasp`。脚本从已标定的零
 Multi-object work should replace target detection and grasp geometry, then add transfer/release stages while retaining the shared execution and native scoring. Do not widen color thresholds or change task physics to make a benchmark pass. No multi-object capability is claimed here.
 
 设计参考：[Isaac Lab v2.1.1状态机](https://github.com/isaac-sim/IsaacLab/blob/v2.1.1/scripts/environments/state_machine/lift_cube_sm.py)、[LeRobot v0.4.2运动学](https://github.com/huggingface/lerobot/blob/v0.4.2/src/lerobot/model/kinematics.py)及[SO101单活动指与分阶段姿态说明](https://github.com/lukehollis/lerobot-lewam/blob/main/docs/so101-sim-pick-lift.md)。本策略独立实现：借鉴接近/闭合/抬升流程与夹爪几何思路，不复制社区控制代码或使用其物体真值输入；官方运动学作为可选依赖调用，沿用其许可。
+
+泛化环境的[控制脚本成绩与大方块专项夹持](LIFTCUBE_GENERALIZATION.md#泛化物体抓取成绩)列出了首次抓取、8 秒和 16 秒成功率。

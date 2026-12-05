@@ -52,6 +52,23 @@ python -m starter.scripts.evaluate_scripted --run-simulation \
   --calibration configs/scripted/privileged_state.json --privileged-state --output runs/general-state-138
 ```
 
-两种控制脚本都使用摆放 seed 42000、42001，按环境的原生抬升判据分别计分。8 秒和 16 秒对应 480 和 960 个物理步。首次抓取成功指本回合达到抬升判据且此前重抓次数为零。运行清单记录场景和控制器，逐步日志记录重抓次数。
+上述示例使用摆放 seed 42000、42001，按环境的原生抬升判据分别计分。8 秒和 16 秒对应 480 和 960 个物理步。首次抓取成功指本回合达到抬升判据且此前重抓次数为零。运行清单记录场景和控制器，逐步日志记录重抓次数。
 
-Both controllers use placement seeds 42000 and 42001 and are scored separately using the native lift criterion. The 8- and 16-second windows correspond to 480 and 960 physics steps. First-grasp success means the episode reached the lift criterion with zero retries. The run manifest identifies the scene and controller, and the step log records retries.
+The example configuration uses placement seeds 42000 and 42001 and scores each controller separately using the native lift criterion. The 8- and 16-second windows correspond to 480 and 960 physics steps. First-grasp success means the episode reached the lift criterion with zero retries. The run manifest identifies the scene and controller, and the step log records retries.
+
+## 泛化物体抓取成绩
+
+共完成 215,842 场，各列以该脚本已完成的回合为分母。视觉控制脚本结合前视 RGB 轮廓与关节开度判断闭爪和起抬，特权 state 控制脚本使用仿真物体位姿定位。
+
+| 控制脚本 | 已完成场数 | 首次抓取成功 | 8 秒内成功 | 16 秒内成功 |
+|---|---:|---:|---:|---:|
+| 视觉控制脚本 | 107,940 | 76,288 (70.68%) | 85,485 (79.20%) | 104,346 (96.67%) |
+| 特权 state 控制脚本 | 107,902 | 101,485 (94.05%) | 105,612 (97.88%) | 107,783 (99.89%) |
+
+### 大方块的自适应夹持
+
+大方块可能在起抬后沿指垫滑落。在上面的运行命令后添加 `--adaptive-lift-grip` 即可启用专项夹持。闭爪阶段记录目标开度与实测开度的差，起抬时将目标设在实测开度以内。稳定时保留 0.65°–1.5° 的闭合余量，开度变化时可增至 2°。这样可在原有力矩限制下持续夹紧。开度反馈来自夹爪关节，无法直接测得接触力。
+
+特权 state 控制脚本在选定的 54 个大方块困难摆放上，首次抓取成功 27/54 (50.0%)，8 秒内成功 48/54 (88.9%)，16 秒内成功 54/54 (100.0%)。上表统计通用脚本，专项成绩单列。视觉控制脚本处理大方块时也可启用同一选项，以前视 RGB 定位并用夹爪本体反馈维持夹持。三棱柱容易形成一侧贴面、另一侧靠棱的接触，进一步收紧可能使物体转动并滑脱，因此通用配置保留原夹持方式。
+
+The table summarizes completed episodes per controller and reports first-grasp, 8-second and 16-second success. Add `--adaptive-lift-grip` to either evaluation command to maintain closing pressure on a large cube during lift using measured jaw position. On 54 difficult large-cube placements, the privileged-state controller succeeded on the first grasp in 27, within 8 seconds in 48 and within 16 seconds in all 54. These episodes are reported separately. Extra closure can rotate triangular prisms held between an edge and a face.
